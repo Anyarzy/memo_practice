@@ -72,6 +72,17 @@ function App() {
     setMemos(memos.filter((memo) => memo.id !== id));
   };
 
+    const handleClearAll = () => {
+    if (memos.length === 0) {
+      alert('삭제할 메모가 없습니다.');
+      return;
+    }
+    
+    if (window.confirm(`정말 ${memos.length}개의 메모를 모두 삭제하시겠습니까?`)) {
+      setMemos([]);
+    }
+  };
+
   return (
     <div className="app">
       <h1 className="app-title">📝 메모장</h1>
@@ -87,6 +98,10 @@ function App() {
       <p className="memo-count">
         총 {memos.length}개의 메모
       </p>
+
+      <button onClick={handleClearAll} className="clear-all-button">
+        🗑️모든 메모 삭제
+      </button>
     </div>
   );
 }
